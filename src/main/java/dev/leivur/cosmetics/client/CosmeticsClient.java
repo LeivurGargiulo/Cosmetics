@@ -63,17 +63,16 @@ public class CosmeticsClient implements ClientModInitializer {
                     .sprite(Identifier.fromNamespaceAndPath(Cosmetics.ID, "hat"), 16, 16).build();
             hat.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
                     Component.translatable("cosmetics.button.hat", hatKey.getTranslatedKeyMessage())));
-            Screens.getWidgets(screen).add(hat);
-            place(screen, hat);
-            ScreenEvents.beforeExtract(screen).register((s, graphics, mouseX, mouseY, delta) -> place(s, hat));
+            // The player can hide or drag it (Mod Menu, LeivurUI, "Screen buttons").
+            dev.leivur.ui.overlay.ScreenButtons.add(screen, Cosmetics.ID + ":hat", Component.literal("Cosmetics: Hat"),
+                    hat, () -> defaultPos(screen));
         });
     }
 
     /** Left of the inventory window, level with the head slot; follows the window when the recipe book opens. */
-    private static void place(net.minecraft.client.gui.screens.Screen screen, SpriteIconButton button) {
+    private static int[] defaultPos(net.minecraft.client.gui.screens.Screen screen) {
         AbstractContainerScreenAccessor win = (AbstractContainerScreenAccessor) screen;
-        button.setX(Math.max(2, win.cosmetics$leftPos() - BUTTON_SIZE - 2));
-        button.setY(win.cosmetics$topPos() + 8);
+        return new int[]{Math.max(2, win.cosmetics$leftPos() - BUTTON_SIZE - 2), win.cosmetics$topPos() + 8};
     }
 
     private static void openScreen(Minecraft mc) {
