@@ -25,7 +25,9 @@ public final class ParticleCommand {
                                         .filter(id -> allowed(ctx.getSource(), id)).toList(), b))
                         .executes(ctx -> set(ctx.getSource(), StringArgumentType.getString(ctx, "particle")))))
                 .then(Commands.literal("disable").executes(ctx -> {
-                    ParticleStore.set(ctx.getSource().getPlayerOrException().getUUID(), null);
+                    var player = ctx.getSource().getPlayerOrException();
+                    ParticleStore.set(player.getUUID(), null);
+                    CatalogService.send(player);
                     ctx.getSource().sendSuccess(() -> Component.literal("Particle effect disabled."), false);
                     return 1;
                 }))
@@ -33,6 +35,7 @@ public final class ParticleCommand {
                         .requires(s -> Permissions.check(s, "cosmetics.particles.reload", net.minecraft.server.permissions.PermissionLevel.GAMEMASTERS))
                         .executes(ctx -> {
                             boolean ok = ParticleManager.load();
+                            CatalogService.sendAll(ctx.getSource().getServer());
                             if (ok) ctx.getSource().sendSuccess(() -> Component.literal("Particles reloaded ("
                                     + ParticleManager.particles().size() + ")."), false);
                             else ctx.getSource().sendFailure(Component.literal("Reloaded with errors, see the server log."));
@@ -63,6 +66,7 @@ public final class ParticleCommand {
             return 0;
         }
         ParticleStore.set(src.getPlayerOrException().getUUID(), id);
+        CatalogService.send(src.getPlayerOrException());
         src.sendSuccess(() -> Component.literal("Particle set to " + p.name() + "."), false);
         return 1;
     }

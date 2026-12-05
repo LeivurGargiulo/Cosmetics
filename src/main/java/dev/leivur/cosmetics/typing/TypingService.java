@@ -1,6 +1,7 @@
 package dev.leivur.cosmetics.typing;
 
 import dev.leivur.cosmetics.config.CosmeticsConfig;
+import dev.leivur.cosmetics.net.TypingStatePayload;
 import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -44,7 +45,11 @@ public final class TypingService {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             // the joiner missed the team packets of everyone who is already typing
             for (ServerPlayer other : server.getPlayerList().getPlayers()) {
-                if (other != handler.getPlayer() && STATE.isTyping(other.getUUID())) sendNametag(handler.getPlayer(), other, true);
+                if (other == handler.getPlayer() || !STATE.isTyping(other.getUUID())) continue;
+                sendNametag(handler.getPlayer(), other, true);
+                if (ServerPlayNetworking.canSend(handler.getPlayer(), TypingStatePayload.TYPE)) {
+                    ServerPlayNetworking.send(handler.getPlayer(), new TypingStatePayload(other.getUUID(), true));
+                }
             }
         });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
@@ -70,7 +75,11 @@ public final class TypingService {
         boolean typing = STATE.isTyping(p.getUUID());
         server.getPlayerList().broadcastAll(new ClientboundPlayerInfoUpdatePacket(
                 EnumSet.of(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_DISPLAY_NAME), java.util.List.of(p)));
-        for (ServerPlayer viewer : server.getPlayerList().getPlayers()) sendNametag(viewer, p, typing);
+        TypingStatePayload state = new TypingStatePayload(p.getUUID(), typing);
+        for (ServerPlayer viewer : server.getPlayerList().getPlayers()) {
+            sendNametag(viewer, p, typing);
+            if (ServerPlayNetworking.canSend(viewer, TypingStatePayload.TYPE)) ServerPlayNetworking.send(viewer, state);
+        }
     }
 
     /** Nametag marker via team packets to one viewer; the real scoreboard is never modified. */

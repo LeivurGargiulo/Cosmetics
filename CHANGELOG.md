@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+- Client side: Cosmetics screen (Particles / Hat / Chat tabs) with a searchable particle picker and favorites, built with LeivurUI.
+- Hat key (`H`) and inventory hat button; confirmation before replacing a hat.
+- "Who is typing" list and typing bubbles for players with the client mod; options screen and Mod Menu support.
+- New optional server-to-client packets: allowed particle list + current selection, and typing state. Vanilla and 0.1.x clients are unaffected.
+- Client remembers your last particle and re-applies it on join.
+
 ## 0.1.1
 - Fix: `/head` ignored the `cosmetics.hat` permission (alias redirect skipped the check).
 - Fix: `/mp` with no arguments did nothing; it now lists particles.

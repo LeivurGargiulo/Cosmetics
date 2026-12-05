@@ -21,6 +21,11 @@ public final class TypingTimeouts {
         return until.remove(id) != null;
     }
 
+    /** Everyone currently marked as typing (including ones that have not expired yet). */
+    public java.util.Set<UUID> active() {
+        return java.util.Collections.unmodifiableSet(until.keySet());
+    }
+
     public boolean isTyping(UUID id) {
         return until.containsKey(id);
     }

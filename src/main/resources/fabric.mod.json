@@ -14,7 +14,8 @@
   "environment": "*",
   "entrypoints": {
     "main": ["dev.leivur.cosmetics.Cosmetics"],
-    "client": ["dev.leivur.cosmetics.typing.client.TypingClient"]
+    "client": ["dev.leivur.cosmetics.client.CosmeticsClient"],
+    "modmenu": ["dev.leivur.cosmetics.client.ModMenuIntegration"]
   },
   "icon": "assets/cosmetics/icon.png",
   "mixins": ["cosmetics.mixins.json"],
@@ -23,5 +24,11 @@
     "minecraft": "~26.3-",
     "java": ">=25",
     "fabric-api": "*"
+  },
+  "recommends": {
+    "leivurui": ">=0.1.9"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
 }
