@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "cosmetics",
+  "version": "${version}",
+  "name": "Cosmetics",
+  "description": "Server-side cosmetics: custom particle trails, a /hat command and a chat typing indicator.\n\nReport issues to: https://github.com/LeivurGargiulo/Cosmetics/issues",
+  "authors": ["LeivurGargiulo"],
+  "contact": {
+    "homepage": "https://github.com/LeivurGargiulo/Cosmetics",
+    "sources": "https://github.com/LeivurGargiulo/Cosmetics",
+    "issues": "https://github.com/LeivurGargiulo/Cosmetics/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.leivur.cosmetics.Cosmetics"],
+    "client": ["dev.leivur.cosmetics.typing.client.TypingClient"]
+  },
+  "icon": "assets/cosmetics/icon.png",
+  "mixins": ["cosmetics.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3-",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
