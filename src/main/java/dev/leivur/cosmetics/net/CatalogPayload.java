@@ -11,7 +11,7 @@ import java.util.List;
 /** S2C: the particle presets this player may use and the one currently active ("" = none). */
 public record CatalogPayload(int protocol, List<Entry> presets, String selected) implements CustomPacketPayload {
     public static final int PROTOCOL = 1;
-    public static final Type<CatalogPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("cosmetics", "catalog"));
+    public static final Type<CatalogPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("cosmetics", "catalog_v2"));
 
     public record Entry(String id, String name) {
         public static final StreamCodec<RegistryFriendlyByteBuf, Entry> CODEC = StreamCodec.composite(

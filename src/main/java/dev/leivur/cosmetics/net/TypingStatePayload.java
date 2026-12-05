@@ -11,7 +11,7 @@ import java.util.UUID;
 
 /** S2C: this player started or stopped typing. Only sent to clients that have the mod. */
 public record TypingStatePayload(UUID player, boolean typing) implements CustomPacketPayload {
-    public static final Type<TypingStatePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("cosmetics", "typing_state"));
+    public static final Type<TypingStatePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("cosmetics", "typing_state_v2"));
     public static final StreamCodec<RegistryFriendlyByteBuf, TypingStatePayload> CODEC = StreamCodec.composite(
             UUIDUtil.STREAM_CODEC, TypingStatePayload::player,
             ByteBufCodecs.BOOL, TypingStatePayload::typing,

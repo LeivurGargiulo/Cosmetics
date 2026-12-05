@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2
+- Network channel ids now end in `_v2`. Clients on an older jar no longer share a channel with the server, so the mod stays inactive for them instead of causing a decode error. Client and server must both be 0.2.2.
+
 ## 0.2.0
 - Client side: Cosmetics screen (Particles / Hat / Chat tabs) with a searchable particle picker and favorites, built with LeivurUI.
 - Hat key (`H`) and inventory hat button; confirmation before replacing a hat.

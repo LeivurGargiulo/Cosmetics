@@ -8,7 +8,7 @@ import net.minecraft.resources.Identifier;
 
 /** C2S: the sender's chat box is open and being typed in ({@code typing}) or was closed ({@code !typing}). */
 public record TypingPayload(boolean typing) implements CustomPacketPayload {
-    public static final Type<TypingPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("cosmetics", "typing"));
+    public static final Type<TypingPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("cosmetics", "typing_v2"));
     public static final StreamCodec<RegistryFriendlyByteBuf, TypingPayload> CODEC =
             StreamCodec.composite(ByteBufCodecs.BOOL, TypingPayload::typing, TypingPayload::new);
 
