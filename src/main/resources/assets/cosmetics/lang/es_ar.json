@@ -50,5 +50,12 @@
   "cosmetics.options.confirm_replace_tip": "Pregunta primero si ya llevás un sombrero.",
   "cosmetics.options.toasts": "Avisos",
   "cosmetics.options.toasts_tip": "Carteles chicos cuando algo cambia.",
-  "cosmetics.screen_button.hat": "Cosmetics: sombrero"
+  "cosmetics.screen_button.hat": "Cosmetics: sombrero",
+  "cosmetics.ui.particles": "Partículas",
+  "cosmetics.ui.interface": "Interfaz",
+  "cosmetics.ui.typing": "Escritura",
+  "cosmetics.ui.hat": "Sombrero",
+  "cosmetics.ui.you_are_already_wearing_a_hat_it_goes_ba": "Ya tenés un sombrero puesto. Vuelve a tu inventario.",
+  "cosmetics.ui.replace_hat": "¿Reemplazar el sombrero?",
+  "cosmetics.ui.replace": "Reemplazar"
 }

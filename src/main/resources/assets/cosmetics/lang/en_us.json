@@ -50,5 +50,12 @@
   "cosmetics.options.confirm_replace_tip": "Asks first when you already wear a hat.",
   "cosmetics.options.toasts": "Notifications",
   "cosmetics.options.toasts_tip": "Small pop-ups when something changes.",
-  "cosmetics.screen_button.hat": "Cosmetics: hat"
+  "cosmetics.screen_button.hat": "Cosmetics: hat",
+  "cosmetics.ui.particles": "Particles",
+  "cosmetics.ui.interface": "Interface",
+  "cosmetics.ui.typing": "Typing",
+  "cosmetics.ui.hat": "Hat",
+  "cosmetics.ui.you_are_already_wearing_a_hat_it_goes_ba": "You are already wearing a hat. It goes back to your inventory.",
+  "cosmetics.ui.replace_hat": "Replace hat?",
+  "cosmetics.ui.replace": "Replace"
 }

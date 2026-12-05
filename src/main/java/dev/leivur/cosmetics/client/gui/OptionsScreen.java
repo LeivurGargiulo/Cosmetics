@@ -1,5 +1,6 @@
 package dev.leivur.cosmetics.client.gui;
 
+import net.minecraft.client.resources.language.I18n;
 import dev.leivur.cosmetics.client.ClientConfig;
 import dev.leivur.ui.config.ConfigBuilder;
 import dev.leivur.ui.layout.Anchor;
@@ -22,7 +23,7 @@ public final class OptionsScreen {
         ClientConfig c = ClientConfig.get();
         return ConfigBuilder.create(Component.translatable("cosmetics.options.title"))
                 .onSave(ClientConfig::save)
-                .section("Typing")
+                .section(I18n.get("cosmetics.ui.typing"))
                 .toggle(t("send_typing"), () -> c.sendTyping, v -> c.sendTyping = v, true).tooltip(t("send_typing_tip"))
                 .toggle(t("ignore_commands"), () -> c.ignoreCommands, v -> c.ignoreCommands = v, true).tooltip(t("ignore_commands_tip"))
                 .toggle(t("show_own"), () -> c.showOwnTyping, v -> c.showOwnTyping = v, false).tooltip(t("show_own_tip"))
@@ -33,16 +34,16 @@ public final class OptionsScreen {
                 .toggle(t("show_bubble"), () -> c.showBubble, v -> c.showBubble = v, true).tooltip(t("show_bubble_tip"))
                 .slider(t("bubble_scale"), SliderMapping.linear(0.5, 2.0, 0.1), () -> c.bubbleScale, v -> c.bubbleScale = v, 1.0,
                         v -> Component.literal(String.format("%.1fx", v)))
-                .section("Particles")
+                .section(I18n.get("cosmetics.ui.particles"))
                 .toggle(t("remember_preset"), () -> c.rememberPreset, v -> c.rememberPreset = v, true).tooltip(t("remember_preset_tip"))
                 .action(Component.translatable("cosmetics.options.clear_favorites", c.favorites.size()), () -> {
                     c.favorites.clear();
                     ClientConfig.save();
                 })
-                .section("Hat")
+                .section(I18n.get("cosmetics.ui.hat"))
                 .toggle(t("hat_button"), () -> c.showHatButton, v -> c.showHatButton = v, true).tooltip(t("hat_button_tip"))
                 .toggle(t("confirm_replace"), () -> c.confirmHatReplace, v -> c.confirmHatReplace = v, true).tooltip(t("confirm_replace_tip"))
-                .section("Interface")
+                .section(I18n.get("cosmetics.ui.interface"))
                 .toggle(t("toasts"), () -> c.toasts, v -> c.toasts = v, true).tooltip(t("toasts_tip"))
                 .build(parent);
     }

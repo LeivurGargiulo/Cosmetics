@@ -1,5 +1,6 @@
 package dev.leivur.cosmetics.client;
 
+import net.minecraft.client.resources.language.I18n;
 import dev.leivur.ui.dialog.ConfirmDialog;
 import net.minecraft.client.Minecraft;
 
@@ -9,7 +10,7 @@ final class Dialogs {
     }
 
     static void confirmReplace(Minecraft mc, Runnable onConfirm) {
-        ConfirmDialog.open(mc.gui.screen(), "Replace hat?", "You are already wearing a hat. It goes back to your inventory.",
-                "Replace", false, onConfirm);
+        ConfirmDialog.open(mc.gui.screen(), I18n.get("cosmetics.ui.replace_hat"), I18n.get("cosmetics.ui.you_are_already_wearing_a_hat_it_goes_ba"),
+                I18n.get("cosmetics.ui.replace"), false, onConfirm);
     }
 }
