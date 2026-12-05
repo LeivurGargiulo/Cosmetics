@@ -49,5 +49,6 @@
   "cosmetics.options.confirm_replace": "Confirm before replacing a hat",
   "cosmetics.options.confirm_replace_tip": "Asks first when you already wear a hat.",
   "cosmetics.options.toasts": "Notifications",
-  "cosmetics.options.toasts_tip": "Small pop-ups when something changes."
+  "cosmetics.options.toasts_tip": "Small pop-ups when something changes.",
+  "cosmetics.screen_button.hat": "Cosmetics: hat"
 }
