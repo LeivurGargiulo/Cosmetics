@@ -64,8 +64,7 @@ public class CosmeticsClient implements ClientModInitializer {
             hat.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
                     Component.translatable("cosmetics.button.hat", hatKey.getTranslatedKeyMessage())));
             // The player can hide or drag it (Mod Menu, LeivurUI, "Screen buttons").
-            dev.leivur.ui.overlay.ScreenButtons.add(screen, Cosmetics.ID + ":hat", Component.translatable("cosmetics.screen_button.hat"),
-                    hat, () -> defaultPos(screen));
+            UiButtons.add(screen, Cosmetics.ID + ":hat", "cosmetics.screen_button.hat", hat, () -> defaultPos(screen));
         });
     }
 
