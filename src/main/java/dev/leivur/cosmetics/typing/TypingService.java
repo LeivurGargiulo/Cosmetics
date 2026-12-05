@@ -24,6 +24,7 @@ import java.util.UUID;
 public final class TypingService {
     public static final Component MARK = Component.literal(" ✎");
     private static final TypingTimeouts STATE = new TypingTimeouts(6000);
+    private static final java.util.Map<UUID, Long> LAST_START = new java.util.HashMap<>();
 
     private TypingService() {
     }
@@ -33,9 +34,25 @@ public final class TypingService {
         ServerPlayNetworking.registerGlobalReceiver(TypingPayload.TYPE, (payload, ctx) -> ctx.server().execute(() -> {
             ServerPlayer p = ctx.player();
             if (!CosmeticsConfig.get().typing || !Permissions.check(p, "cosmetics.typing.show", true)) return;
-            if (STATE.set(p.getUUID(), payload.typing(), System.currentTimeMillis())) refresh(p);
+            long now = System.currentTimeMillis();
+            // a modded client can spam true/false to flood every player with packets: throttle starts
+            Long last = LAST_START.get(p.getUUID());
+            if (payload.typing() && !STATE.isTyping(p.getUUID()) && last != null && now - last < 500) return;
+            if (payload.typing()) LAST_START.put(p.getUUID(), now);
+            if (STATE.set(p.getUUID(), payload.typing(), now)) refresh(p);
         }));
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> STATE.set(handler.getPlayer().getUUID(), false, 0));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            // the joiner missed the team packets of everyone who is already typing
+            for (ServerPlayer other : server.getPlayerList().getPlayers()) {
+                if (other != handler.getPlayer() && STATE.isTyping(other.getUUID())) sendNametag(handler.getPlayer(), other, true);
+            }
+        });
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            ServerPlayer p = handler.getPlayer();
+            LAST_START.remove(p.getUUID());
+            // clear the mark on every client, or it would still be there when this player rejoins
+            if (STATE.set(p.getUUID(), false, 0)) refresh(p);
+        });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (UUID id : STATE.expire(System.currentTimeMillis())) {
                 ServerPlayer p = server.getPlayerList().getPlayer(id);
@@ -53,23 +70,27 @@ public final class TypingService {
         boolean typing = STATE.isTyping(p.getUUID());
         server.getPlayerList().broadcastAll(new ClientboundPlayerInfoUpdatePacket(
                 EnumSet.of(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_DISPLAY_NAME), java.util.List.of(p)));
+        for (ServerPlayer viewer : server.getPlayerList().getPlayers()) sendNametag(viewer, p, typing);
+    }
 
+    /** Nametag marker via team packets to one viewer; the real scoreboard is never modified. */
+    private static void sendNametag(ServerPlayer viewer, ServerPlayer p, boolean typing) {
+        MinecraftServer server = p.level().getServer();
         PlayerTeam real = p.getTeam() instanceof PlayerTeam t ? t : null;
         String entry = p.getScoreboardName();
+        var conn = viewer.connection;
         if (typing) {
             PlayerTeam shown = new PlayerTeam(server.getScoreboard(), real != null ? real.getName() : tempName(p));
             if (real != null) copy(real, shown);
             shown.setPlayerSuffix(real != null ? real.getPlayerSuffix().copy().append(MARK) : MARK);
-            server.getPlayerList().broadcastAll(ClientboundSetPlayerTeamPacket.createAddOrModifyPacket(shown, real == null));
+            conn.send(ClientboundSetPlayerTeamPacket.createAddOrModifyPacket(shown, real == null));
             if (real == null) {
-                server.getPlayerList().broadcastAll(ClientboundSetPlayerTeamPacket.createPlayerPacket(
-                        shown, entry, ClientboundSetPlayerTeamPacket.Action.ADD));
+                conn.send(ClientboundSetPlayerTeamPacket.createPlayerPacket(shown, entry, ClientboundSetPlayerTeamPacket.Action.ADD));
             }
         } else if (real != null) {
-            server.getPlayerList().broadcastAll(ClientboundSetPlayerTeamPacket.createAddOrModifyPacket(real, false));
+            conn.send(ClientboundSetPlayerTeamPacket.createAddOrModifyPacket(real, false));
         } else {
-            PlayerTeam temp = new PlayerTeam(server.getScoreboard(), tempName(p));
-            server.getPlayerList().broadcastAll(ClientboundSetPlayerTeamPacket.createRemovePacket(temp));
+            conn.send(ClientboundSetPlayerTeamPacket.createRemovePacket(new PlayerTeam(server.getScoreboard(), tempName(p))));
         }
     }
 

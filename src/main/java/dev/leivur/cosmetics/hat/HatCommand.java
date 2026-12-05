@@ -21,7 +21,8 @@ public final class HatCommand {
 
     public static void register(com.mojang.brigadier.CommandDispatcher<CommandSourceStack> dispatcher) {
         LiteralCommandNode<CommandSourceStack> hat = dispatcher.register(build("hat"));
-        dispatcher.register(Commands.literal("head").redirect(hat));
+        dispatcher.register(Commands.literal("head")
+                .requires(src -> Permissions.check(src, "cosmetics.hat", true)).redirect(hat));
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> build(String name) {

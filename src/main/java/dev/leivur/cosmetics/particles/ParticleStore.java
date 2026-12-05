@@ -25,6 +25,7 @@ public final class ParticleStore {
     }
 
     public static void load() {
+        SELECTED.clear();
         try {
             if (!Files.exists(file())) return;
             Map<String, String> raw = GSON.fromJson(Files.readString(file()), new TypeToken<Map<String, String>>() {}.getType());

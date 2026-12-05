@@ -5,6 +5,9 @@
   "mixins": [
     "ServerPlayerMixin"
   ],
+  "client": [
+    "ChatScreenAccessor"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

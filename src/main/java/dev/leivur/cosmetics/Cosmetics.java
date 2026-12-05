@@ -6,6 +6,7 @@ import dev.leivur.cosmetics.particles.ParticleCommand;
 import dev.leivur.cosmetics.particles.ParticleManager;
 import dev.leivur.cosmetics.typing.TypingService;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 
 public class Cosmetics implements ModInitializer {
@@ -16,7 +17,7 @@ public class Cosmetics implements ModInitializer {
     public void onInitialize() {
         CosmeticsConfig.load();
         CosmeticsConfig cfg = CosmeticsConfig.get();
-        if (cfg.particles) ParticleManager.init();
+        if (cfg.particles) ServerLifecycleEvents.SERVER_STARTING.register(server -> ParticleManager.init());
         if (cfg.typing) TypingService.init();
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) -> {
             if (cfg.hat) HatCommand.register(dispatcher);

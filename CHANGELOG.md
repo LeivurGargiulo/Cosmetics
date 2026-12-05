@@ -1,4 +1,14 @@
 # Changelog
 
+## 0.1.1
+- Fix: `/head` ignored the `cosmetics.hat` permission (alias redirect skipped the check).
+- Fix: `/mp` with no arguments did nothing; it now lists particles.
+- Fix: typing mark stayed on a player's nametag after they disconnected while typing.
+- Fix: players joining while others were typing did not see their nametag mark.
+- Typing client now follows the chat text (ignores empty text and /commands, no flicker on Esc/Enter) and resets on disconnect.
+- Server throttles typing start packets (anti-spam).
+- Particles initialize only when a server starts (the client jar no longer copies presets), and the preset folder is recreated if missing.
+- Invisible players show their particle trail again (matches MagicParticles).
+
 ## 0.1.0
 - Initial release: particle trails (port of MagicParticles), /hat, chat typing indicator.

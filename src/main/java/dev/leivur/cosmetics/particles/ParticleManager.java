@@ -29,11 +29,17 @@ public final class ParticleManager {
     private ParticleManager() {
     }
 
+    private static boolean hooked;
+
+    /** Called when a server (dedicated or integrated) is starting; safe to call on every start. */
     public static void init() {
         copyDefaults();
         load();
         ParticleStore.load();
-        ServerTickEvents.START_SERVER_TICK.register(ParticleManager::tick);
+        if (!hooked) {
+            hooked = true;
+            ServerTickEvents.START_SERVER_TICK.register(ParticleManager::tick);
+        }
     }
 
     /** First run only: copy the bundled presets and images next to the config. */
@@ -60,6 +66,12 @@ public final class ParticleManager {
     public static boolean load() {
         Map<String, MagicParticle> loaded = new TreeMap<>();
         boolean ok = true;
+        try {
+            Files.createDirectories(FOLDER);
+        } catch (IOException e) {
+            Cosmetics.LOGGER.error("Could not create {}", FOLDER, e);
+            return false;
+        }
         try (Stream<Path> files = Files.list(FOLDER)) {
             for (Path file : (Iterable<Path>) files.filter(f -> f.getFileName().toString().endsWith(SUFFIX))::iterator) {
                 String name = file.getFileName().toString();
@@ -85,7 +97,7 @@ public final class ParticleManager {
     private static void tick(MinecraftServer server) {
         if (!CosmeticsConfig.get().particles) return;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            if (player.isSpectator() || player.isInvisible()) continue;
+            if (player.isSpectator()) continue;
             String id = ParticleStore.get(player.getUUID());
             if (id == null) continue;
             MagicParticle p = particles.get(id);

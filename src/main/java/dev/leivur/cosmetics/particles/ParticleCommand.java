@@ -38,7 +38,8 @@ public final class ParticleCommand {
                             else ctx.getSource().sendFailure(Component.literal("Reloaded with errors, see the server log."));
                             return ParticleManager.particles().size();
                         })));
-        dispatcher.register(Commands.literal("mp").requires(s -> Permissions.check(s, "cosmetics.particles", true)).redirect(root));
+        dispatcher.register(Commands.literal("mp").requires(s -> Permissions.check(s, "cosmetics.particles", true))
+                .executes(ctx -> list(ctx.getSource())).redirect(root));
     }
 
     private static boolean allowed(CommandSourceStack src, String id) {
